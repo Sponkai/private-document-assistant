@@ -7,6 +7,8 @@ it used. It runs on your PC, asks a local Ollama model, and sends nothing to the
 
 | File | What it is |
 |---|---|
+| `INSTALL.bat` | Double-click this for the guided Windows setup: checks Python and Ollama, downloads the model once and starts the app |
+| `install_app.py` | Helper used by `INSTALL.bat` (`--check` reports what is installed without changing anything) |
 | `assistente_privado.py` | The app: a Tkinter window and a text mode (`--cli`) |
 | `manual_escritorio.md` | The synthetic office manual the app reads (10 numbered sections) |
 | `capturas/` | Three screenshots of the demo questions |
@@ -14,6 +16,19 @@ it used. It runs on your PC, asks a local Ollama model, and sends nothing to the
 
 The interface is in Portuguese (it was made for a Portuguese office); the app, the manual
 and the questions work exactly as described below.
+
+## Easy setup (Windows)
+
+1. Double-click `INSTALL.bat` in this folder.
+2. Follow the messages in the black window. If Ollama is missing it opens ollama.com and
+   waits for you; if Python is missing or older than 3.12 it opens python.org and asks you to
+   run `INSTALL.bat` again afterwards.
+3. The first run downloads the model once (several GB); after that the app starts offline.
+
+The setup needs no administrator rights, changes no Windows settings and asks for no
+passwords. It changes nothing in this folder; the only addition outside it is the AI model,
+which Ollama stores in its own models folder (`%USERPROFILE%\.ollama`). To open the app again
+later, double-click `INSTALL.bat` again. The manual steps below do the same thing by hand.
 
 ## Before you start
 
@@ -40,7 +55,7 @@ docker compose run --rm gui a     # window, Windows 11 + WSLg only
 
 ## Quick start
 
-From this folder:
+The easiest way on Windows is `INSTALL.bat` (see above). By hand, from this folder:
 
 ```powershell
 ollama pull qwen3:8b
